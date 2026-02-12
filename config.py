@@ -8,19 +8,23 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Required API keys
-GEMINI_API_KEY = os.getenv("GEMINI_API_KEY", "").strip()
-ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "").strip()
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "").strip()
+MURF_API_KEY = os.getenv("MURF_API_KEY", "").strip()
 
-# Gemini settings
-GEMINI_MODEL = "gemini-flash-latest"
-GEMINI_API_URL = "https://generativelanguage.googleapis.com/v1beta/models"
-GEMINI_TIMEOUT_SECONDS = 60
+# Groq settings
+GROQ_MODEL = os.getenv("GROQ_MODEL", "llama-3.1-8b-instant").strip()
+GROQ_API_URL = "https://api.groq.com/openai/v1"
+GROQ_TIMEOUT_SECONDS = 60
+GROQ_MAX_HISTORY_TURNS = 8  # Number of recent user+model turns to retain
 
-# ElevenLabs settings
-ELEVENLABS_API_URL = "https://api.elevenlabs.io/v1/text-to-speech"
-ELEVENLABS_VOICE_ID = "21m00Tcm4TlvDq8ikWAM"  # Default voice (Rachel)
-ELEVENLABS_MODEL_ID = "eleven_turbo_v2_5"
-ELEVENLABS_TIMEOUT_SECONDS = 60
+# Murf API settings
+MURF_VOICE_ID = "en-US-natalie"  # Default voice (male, friendly)
+MURF_STYLE = os.getenv("MURF_STYLE", "").strip()  # Example: Furious
+MURF_MODEL = "FALCON"  # Options: GEN2 (high quality) or FALCON (low latency)
+MURF_TIMEOUT_SECONDS = 60
+
+# TTS provider: murf (cloud) or local (offline, faster)
+TTS_PROVIDER = os.getenv("TTS_PROVIDER", "murf").strip().lower()
 
 
 def require_env(var_name: str, value: str) -> None:

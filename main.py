@@ -6,15 +6,13 @@ import sys
 import threading
 import time
 
-from playsound import playsound
-
 from ai_engine import generate_response
 from config import (
-    ELEVENLABS_API_KEY,
-    GEMINI_API_KEY,
+    GROQ_API_KEY,
+    MURF_API_KEY,
     require_env,
 )
-from tts_engine import text_to_speech
+from tts_engine import play_audio, text_to_speech
 
 
 class LoadingSpinner:
@@ -45,8 +43,8 @@ class LoadingSpinner:
 
 def verify_keys() -> None:
     """Validate that required API keys are present."""
-    require_env("GEMINI_API_KEY", GEMINI_API_KEY)
-    require_env("ELEVENLABS_API_KEY", ELEVENLABS_API_KEY)
+    require_env("GROQ_API_KEY", GROQ_API_KEY)
+    require_env("MURF_API_KEY", MURF_API_KEY)
 
 
 def main() -> None:
@@ -75,14 +73,15 @@ def main() -> None:
 
             with LoadingSpinner("Generating speech"):
                 audio_path = text_to_speech(ai_response)
-            try:
-                playsound(audio_path)
-            finally:
-                if audio_path and os.path.exists(audio_path):
-                    try:
-                        os.remove(audio_path)
-                    except OSError:
-                        pass
+            if audio_path:
+                try:
+                    play_audio(audio_path)
+                finally:
+                    if os.path.exists(audio_path):
+                        try:
+                            os.remove(audio_path)
+                        except OSError:
+                            pass
         except Exception as exc:
             print(f"Error: {exc}")
 
